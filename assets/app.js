@@ -164,8 +164,17 @@ function addMessage(role, text, meta) {
 function format(text) {
   const escaped = String(text ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Markdown links first, held behind placeholders so the bare-URL pass below
+  // cannot rewrite the href it just created. A visitor should read a name, not
+  // "[Name](https://...)".
+  const held = [];
   const withLinks = escaped
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_m, label, url) => {
+      held.push(`<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+      return `\u0000${held.length - 1}\u0000`;
+    })
     .replace(/(https?:\/\/[^\s<)]+)/g, (url) => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`)
+    .replace(/\u0000(\d+)\u0000/g, (_m, i) => held[Number(i)] || '')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return withLinks.split(/\n{2,}/).map((block) => {
     if (/^\s*[-*]\s+/m.test(block)) {
