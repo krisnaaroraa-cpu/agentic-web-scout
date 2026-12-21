@@ -13,10 +13,10 @@ const DAY = 86400000;
 // uses so a request for "video work" is not answered with an empty list. They
 // widen matching only; they never add a fact to a record.
 const THEME_SYNONYMS = {
-  video: ['video', 'music/art', 'design', 'open ended', 'low/no code'],
+  video: ['video', 'music/art', 'design'],
   film: ['video', 'music/art', 'open ended'],
   editing: ['video', 'design', 'open ended'],
-  '3d': ['ar/vr', 'gaming', 'design', 'open ended'],
+  '3d': ['ar/vr', 'gaming', 'design'],
   blender: ['ar/vr', 'gaming', 'design'],
   game: ['gaming', 'ar/vr', 'open ended'],
   ai: ['machine learning/ai'],
