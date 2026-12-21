@@ -194,9 +194,25 @@ export class AgentRuntime {
 
   // ------------------------------------------------------------------ tools
 
-  buildToolIndex(agent, network) {
+  buildToolIndex(agent, network, ctx = {}) {
     const index = new Map();
     const agents = new Map((network.tools || []).map((a) => [a.name, a]));
+    // A visitor can point the front agent at one more agent site from AI
+    // settings. It is added here, not in the published file, so the published
+    // network stays exactly what its publisher shipped.
+    const visitorPeer = ctx.profile?.peer;
+    if (visitorPeer && isHttp(visitorPeer) && agent.name === network.metadata?.front_man) {
+      try {
+        const { name } = this.resolveNetworkUrl(visitorPeer);
+        index.set(name, {
+          kind: 'peer',
+          name,
+          url: visitorPeer,
+          schema: { type: 'object', properties: { request: { type: 'string' } }, required: ['request'] },
+          description: `Ask the agent network at ${visitorPeer} to do this part of the work. It runs in your browser on your router.`,
+        });
+      } catch { /* a URL with no network name is ignored, not fatal */ }
+    }
     for (const ref of agent.tools || []) {
       if (typeof ref === 'string' && agents.has(ref)) {
         const target = agents.get(ref);
@@ -293,7 +309,7 @@ export class AgentRuntime {
     ctx.budget.agentCalls += 1;
     this.emit('agent_start', { agent: agentName, depth: ctx.depth, budget: { ...ctx.budget } });
 
-    const index = this.buildToolIndex(agent, network);
+    const index = this.buildToolIndex(agent, network, ctx);
     const tools = this.functionSchemas(index);
     const messages = [{ role: 'system', content: this._systemPrompt(agent, network, ctx, index) }];
     if (isFront) {

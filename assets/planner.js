@@ -89,12 +89,19 @@ export class LocalPlanner {
     const say = (content) => ({ role: 'assistant', content, tool_calls: [] });
 
     // Front agent: pick the specialist once, then pass its answer through.
-    if (agentName === front) {
+    // A network whose front agent has no specialists (a peer, for example) is
+    // answered directly by the generic branch at the bottom.
+    const hasSpecialists = ['finder', 'auditor', 'planner'].some((n) => toolNames.has(n));
+    if (agentName === front && hasSpecialists) {
       if (results.length) {
         const answer = results.map((r) => r.answer).filter(Boolean).join('\n\n');
         return say(answer || 'I could not get an answer from the specialist agents.');
       }
       const lower = task.toLowerCase();
+      const peer = [...toolNames].find((n) => n !== 'finder' && n !== 'auditor' && n !== 'planner');
+      if (peer && /(peer|another site|second site|keeper|other site|connect)/.test(lower)) {
+        return call(peer, { request: task });
+      }
       const wantsPlan = /(plan|track|calendar|remind|deadline|schedule)/.test(lower);
       const wantsCheck = /(worth|should i|check|review|evaluate|is .* good|odds|chances)/.test(lower);
       const target = wantsPlan ? 'planner' : wantsCheck ? 'auditor' : 'finder';
@@ -189,6 +196,19 @@ export class LocalPlanner {
       return say('I could not build a plan from that.');
     }
 
-    return say('This demo planner only knows the four agents in this network.');
+    // Any other agent, including one loaded from a peer site: give a dated
+    // checklist if the request carries a date, and say so plainly if it does not.
+    const iso = task.match(/(\d{4}-\d{2}-\d{2})/);
+    if (!iso) return say(`${agentName} needs a deadline with a date (for example 2027-01-11) before it can lay out checkpoints.`);
+    const end = new Date(`${iso[1]}T12:00:00Z`);
+    const today = new Date();
+    const span = Math.max(0, end.getTime() - today.getTime());
+    const steps = ['Read the rules and confirm you are eligible', 'Scope the smallest thing that could win',
+      'Build the core end to end', 'Polish it and record the demo', 'Submit early, then keep improving'];
+    const lines = steps.map((what, i) => {
+      const at = new Date(today.getTime() + (span * (i + 1)) / (steps.length + 1));
+      return `- ${at.toISOString().slice(0, 10)}: ${what}`;
+    });
+    return say(`Checkpoints to ${iso[1]}:\n${lines.join('\n')}`);
   }
 }

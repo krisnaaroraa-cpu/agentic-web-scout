@@ -369,7 +369,7 @@ const CHECKS = [
   },
   async function failClosed() {
     try {
-      runtime.resolveNetworkUrl('https://example.com/no-network-name-here/');
+      runtime.resolveNetworkUrl('https://example.com/');
       return { name: 'A malformed peer reference is refused', ok: false, detail: 'resolveNetworkUrl accepted a URL with no network name' };
     } catch (error) {
       return { name: 'A malformed peer reference is refused', ok: true, detail: error.message };
