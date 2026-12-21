@@ -154,7 +154,9 @@ function addMessage(role, text, meta) {
 function format(text) {
   const escaped = String(text ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const withLinks = escaped.replace(/(https?:\/\/[^\s<)]+)/g, (url) => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+  const withLinks = escaped
+    .replace(/(https?:\/\/[^\s<)]+)/g, (url) => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return withLinks.split(/\n{2,}/).map((block) => {
     if (/^\s*[-*]\s+/m.test(block)) {
       const items = block.split('\n').filter((l) => l.trim()).map((l) => `<li>${l.replace(/^\s*[-*]\s+/, '')}</li>`).join('');

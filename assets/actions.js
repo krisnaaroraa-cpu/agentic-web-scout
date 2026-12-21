@@ -196,18 +196,18 @@ export function createActions({ index, ui, store }) {
           reasons.push({ label: 'Deadline unknown', delta: 0, detail: 'The index has no closing date for this one, so the runway cannot be judged.' });
         } else if (d < 0) {
           score -= 45;
-          reasons.push({ label: 'Closed', delta: -45, detail: `It closed ${Math.abs(d)} day(s) ago.` });
+          reasons.push({ label: 'Closed', delta: -45, detail: `It closed ${Math.abs(d)} day${Math.abs(d) === 1 ? '' : 's'} ago.` });
         } else if (d <= 3) {
           score -= 20;
-          reasons.push({ label: 'Very little runway', delta: -20, detail: `${d} day(s) left. Only worth it with something nearly finished.` });
+          reasons.push({ label: 'Very little runway', delta: -20, detail: `${d} day${d === 1 ? '' : 's'} left. Only worth it with something nearly finished.` });
         } else if (d <= 10) {
           score -= 5;
-          reasons.push({ label: 'Short runway', delta: -5, detail: `${d} day(s) left.` });
+          reasons.push({ label: 'Short runway', delta: -5, detail: `${d} day${d === 1 ? '' : 's'} left.` });
         } else if (d >= 30) {
           score += 10;
-          reasons.push({ label: 'Long runway', delta: 10, detail: `${d} day(s) left, enough for a real build.` });
+          reasons.push({ label: 'Long runway', delta: 10, detail: `${d} days left, enough for a real build.` });
         } else {
-          reasons.push({ label: 'Workable runway', delta: 0, detail: `${d} day(s) left.` });
+          reasons.push({ label: 'Workable runway', delta: 0, detail: `${d} day${d === 1 ? '' : 's'} left.` });
         }
 
         if (hours && d != null && d > 0) {
