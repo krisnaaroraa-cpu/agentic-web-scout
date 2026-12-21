@@ -54,6 +54,15 @@ npm test                        # runs the network end to end, no browser needed
 
 The competition data is a snapshot of Devpost's public open-hackathon index, read on 21 December 2026. Deadlines, prizes, currencies and registration counts are as Devpost published them. **Rules and eligibility are not parsed.** The agents are instructed never to invent them, and the auditor lists what is unverified on every answer. Always open the rules page before starting.
 
+## Peer demo in one minute
+
+1. Open **AI settings** and paste a peer network URL into the last field:
+   `https://cdn.jsdelivr.net/gh/krisnaaroraa-cpu/agentic-web-scout@main/peer/deadline_keeper`
+   (that is a CDN mirror of `peer/` in this repo, so it is a genuinely different origin from the site).
+2. Save, then ask: *"Use the peer deadline keeper: checkpoints to 2027-01-11"*.
+3. The site names the origin and asks for your consent. Allow it. The peer's manifest and network are fetched
+   cross-origin, validated, and run in this tab on your router. Your key is never sent to that origin.
+
 ## Licence
 
 MIT.
