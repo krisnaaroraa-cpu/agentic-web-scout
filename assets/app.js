@@ -82,10 +82,17 @@ const daysLeft = (deadline) => {
 };
 
 const ui = {
-  showResults(ids) {
+  showResults(ids, note) {
     const rows = ids.map((id) => state.byId.get(id)).filter(Boolean);
     if (!rows.length) return;
     renderCards(rows, `Results (${rows.length})`);
+    // A search that had to widen a term says so on the page, not in a prompt:
+    // the interface states what the model might forget to.
+    const line = $('#results-note');
+    if (line) {
+      line.textContent = note || '';
+      line.hidden = !note;
+    }
   },
   highlight(ids) {
     const set = new Set(ids);

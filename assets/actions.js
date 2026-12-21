@@ -163,13 +163,15 @@ export function createActions({ index, ui, store }) {
           || ((b.c.prize_amount || 0) > 0) - ((a.c.prize_amount || 0) > 0)
           || (a.c.deadline || '9999').localeCompare(b.c.deadline || '9999'));
         const picked = scored.slice(0, limit).map((row) => ({ ...compact(row.c), why: row.why }));
-        ui.showResults(picked.map((r) => r.id));
+        let widenNote = '';
+        if (widened.size) {
+          const pairs = [...widened].slice(0, 3).map((p) => p.split(' -> '));
+          widenNote = `The index has no ${pairs.map((p) => p[0]).join(' or ')} tag, so this search widened to ${[...new Set(pairs.map((p) => p[1]))].join(', ')}. Results below carry those tags, not an exact match.`;
+        }
+        ui.showResults(picked.map((r) => r.id), widenNote);
 
         const out = { ok: true, count: picked.length, index_size: index.competitions.length, results: picked };
-        if (widened.size) {
-          const pairs = [...widened].slice(0, 4);
-          out.note = `The index has no tag for ${pairs.map((p) => p.split(' -> ')[0]).join(' or ')}, so the search widened to ${pairs.map((p) => p.split(' -> ')[1]).join(', ')}. Say that plainly in one sentence before the results, so the visitor knows the tags were widened rather than matched.`;
-        }
+        if (widenNote) out.note = `${widenNote} Say it in one sentence before the results.`;
         if (!picked.length) {
           // Never answer a search with an empty list when open deadlines exist.
           // The fallback is labelled, so the agent can say what it did.
