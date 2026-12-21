@@ -163,3 +163,15 @@ dialog::backdrop { background: rgba(4, 5, 6, 0.72); backdrop-filter: blur(3px); 
 #consent-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.84rem; }
 #consent-facts dt { color: var(--muted); }
 #consent-facts dd { margin: 0; font-family: var(--mono); font-size: 0.78rem; word-break: break-all; }
+
+/* A widened search says so on the page, not only in the answer. */
+.results-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #b6f24a;
+  background: rgba(182, 242, 74, 0.06);
+  color: #cfd6c8;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.results-note[hidden] { display: none; }
