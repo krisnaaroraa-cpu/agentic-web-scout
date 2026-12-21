@@ -105,6 +105,10 @@ async function readStream(res, onToken) {
         const i = tc.index ?? calls.length;
         calls[i] = calls[i] || { id: '', type: 'function', function: { name: '', arguments: '' } };
         if (tc.id) calls[i].id = tc.id;
+        // Some providers attach round-trip data to a tool call and reject the
+        // follow-up request without it (Gemini needs its thought_signature
+        // back). Keep whatever the provider sent, verbatim.
+        if (tc.extra_content) calls[i].extra_content = tc.extra_content;
         if (tc.function?.name) calls[i].function.name += tc.function.name;
         if (tc.function?.arguments) calls[i].function.arguments += tc.function.arguments;
       }
@@ -114,14 +118,18 @@ async function readStream(res, onToken) {
 }
 
 function normalizeMessage(message) {
-  const toolCalls = (message.tool_calls || []).map((call, i) => ({
-    id: call.id || `call_${i}_${Math.random().toString(36).slice(2, 8)}`,
-    type: 'function',
-    function: {
-      name: call.function?.name || '',
-      arguments: call.function?.arguments || '{}',
-    },
-  }));
+  const toolCalls = (message.tool_calls || []).map((call, i) => {
+    const normalized = {
+      id: call.id || `call_${i}_${Math.random().toString(36).slice(2, 8)}`,
+      type: 'function',
+      function: {
+        name: call.function?.name || '',
+        arguments: call.function?.arguments || '{}',
+      },
+    };
+    if (call.extra_content) normalized.extra_content = call.extra_content;
+    return normalized;
+  });
   return { role: 'assistant', content: message.content || '', tool_calls: toolCalls };
 }
 
