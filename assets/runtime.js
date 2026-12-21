@@ -13,8 +13,11 @@
 //  - it never forwards private context to another site unless a field is named
 //    in that network's allow rule (none is, here).
 
-import { validate } from './schema.js';
-import { chatCompletion, parseArguments } from './llm.js';
+// The version on this file's URL is passed down, so the whole module graph
+// stays on one version even when a browser has older copies cached.
+const V = new URL(import.meta.url).search;
+const { validate } = await import('./schema.js' + V);
+const { chatCompletion, parseArguments } = await import('./llm.js' + V);
 
 export const DEFAULT_LIMITS = Object.freeze({
   maxSteps: 8,          // model turns per agent
