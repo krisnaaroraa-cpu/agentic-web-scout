@@ -178,8 +178,12 @@ export function createActions({ index, ui, store }) {
         const picked = scored.slice(0, limit).map((row) => ({ ...compact(row.c), why: row.why }));
         let widenNote = '';
         if (widened.size) {
-          const pairs = [...widened].slice(0, 3).map((p) => p.split(' -> '));
-          widenNote = `The index has no ${pairs.map((p) => p[0]).join(' or ')} tag, so this search widened to ${[...new Set(pairs.map((p) => p[1]))].join(', ')}. Results below carry those tags, not an exact match.`;
+          const LABEL = { 'ar/vr': 'AR/VR', 'music/art': 'Music/Art', 'low/no code': 'Low/No Code', 'open ended': 'Open Ended', design: 'Design', gaming: 'Gaming', video: 'video', '3d': '3D', film: 'film', blender: 'Blender' };
+          const label = (t) => LABEL[t] || t;
+          const pairs = [...widened].map((p) => p.split(' -> '));
+          const terms = [...new Set(pairs.map((p) => label(p[0])))];
+          const tags = [...new Set(pairs.flatMap((p) => p[1].split(' / ').map(label)))];
+          widenNote = `The index has no ${terms.join(' or ')} tag, so this search widened to ${tags.join(', ')}. The results below carry those tags rather than an exact match.`;
         }
         ui.showResults(picked.map((r) => r.id), widenNote);
 
