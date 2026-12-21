@@ -130,6 +130,19 @@ export function createActions({ index, ui, store }) {
         });
 
         const widened = new Set();
+        // A theme the index has no tag for is a widening even when we match it
+        // through the synonym map, and the page has to say so.
+        const knownTags = new Set(index.competitions.flatMap((c) => (c.themes || []).map((t) => t.toLowerCase())));
+        for (const theme of wanted) {
+          if (knownTags.has(theme)) continue;
+          const syn = (THEME_SYNONYMS[theme] || []).filter((t) => knownTags.has(t));
+          if (syn.length) widened.add(`${theme} -> ${syn.join(' / ')}`);
+        }
+        for (const word of qWords) {
+          if (knownTags.has(word)) continue;
+          const syn = (THEME_SYNONYMS[word] || []).filter((t) => knownTags.has(t));
+          if (syn.length) widened.add(`${word} -> ${syn.join(' / ')}`);
+        }
         const scored = hardFiltered.map((c) => {
           let score = 0;
           const why = [];
