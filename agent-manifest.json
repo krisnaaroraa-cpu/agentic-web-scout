@@ -1,0 +1,136 @@
+{
+  "spec_version": "0.3",
+  "spec": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md",
+  "site": {
+    "name": "Competition Scout",
+    "description": "An open agentic website: a browser-run agent network that finds, checks and tracks competitions for the person using it.",
+    "home": "https://krisnaaroraa-cpu.github.io/agentic-web-scout/",
+    "license": "MIT",
+    "author": "Raaghav Arora"
+  },
+  "networks": [
+    {
+      "name": "competition_scout",
+      "front_man": "scout",
+      "hocon": "networks/competition_scout.network.json",
+      "description": "Finds open competitions, checks whether one is worth entering, plans the deadline and tracks it.",
+      "interface": "https://krisnaaroraa-cpu.github.io/agentic-web-scout/",
+      "runtime": "https://krisnaaroraa-cpu.github.io/agentic-web-scout/assets/runtime.js"
+    }
+  ],
+  "llm_router": {
+    "provider": "openai-compatible",
+    "base_url": "https://text.pollinations.ai/openai",
+    "model": "openai",
+    "publisher_funded": false,
+    "byok": true,
+    "label": "Free public router, no key needed",
+    "note": "The default router is a free public OpenAI-compatible endpoint. Any visitor can replace it with their own router, model and key in AI settings; the key then goes only to that router."
+  },
+  "peer_policy": "open",
+  "allowed_peers": [],
+  "links": "links.json",
+  "brand": {
+    "wordmark": "Competition Scout",
+    "tagline": "Find it. Check it. Track it.",
+    "accent": "#d8ff3e"
+  },
+  "actions": [
+    {
+      "name": "search_competitions",
+      "purpose": "Search the published competition index by keyword, theme, mode, prize and deadline window.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Free text matched against name, host and themes." },
+          "themes": { "type": "array", "items": { "type": "string" }, "description": "Theme keywords, for example AI, Video, Design." },
+          "online_only": { "type": "boolean" },
+          "min_prize": { "type": "number", "description": "Minimum prize amount in the competition's own currency." },
+          "within_days": { "type": "integer", "minimum": 0, "maximum": 900, "description": "Only competitions closing within this many days." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 25, "default": 8 }
+        }
+      }
+    },
+    {
+      "name": "get_competition",
+      "purpose": "Read every recorded fact about one competition, including its rules URL and what has not been verified.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "check_fit",
+      "purpose": "Score one competition against the visitor's stated hours, skills and deadline, with the reasons for the score.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "hours_per_week": { "type": "integer", "minimum": 1, "maximum": 80 },
+          "skills": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "plan_deadlines",
+      "purpose": "Turn the time left before a deadline into dated milestones.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 },
+          "hours_per_week": { "type": "integer", "minimum": 1, "maximum": 80 }
+        },
+        "required": ["ids"]
+      }
+    },
+    {
+      "name": "highlight_on_page",
+      "purpose": "Bring the competition cards for these ids to the front of the page.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": { "ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 8 } },
+        "required": ["ids"]
+      }
+    },
+    {
+      "name": "track_competition",
+      "purpose": "Add a competition to the visitor's tracker, stored in this browser.",
+      "effect": "write",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "note": { "type": "string", "maxLength": 240 }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "untrack_competition",
+      "purpose": "Remove a competition from the visitor's tracker.",
+      "effect": "write",
+      "input_schema": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "export_calendar",
+      "purpose": "Write an .ics calendar file with the deadlines of the chosen competitions.",
+      "effect": "write",
+      "input_schema": {
+        "type": "object",
+        "properties": { "ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 10 } },
+        "required": ["ids"]
+      }
+    }
+  ]
+}

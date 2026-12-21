@@ -1,0 +1,12 @@
+{
+  "name": "competition-scout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open agentic website: a browser-run agent network that finds, checks and tracks competitions.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check assets/runtime.js && node --check assets/app.js && node --check assets/actions.js && node --check assets/llm.js && node --check assets/schema.js",
+    "test": "node test/run.mjs"
+  }
+}

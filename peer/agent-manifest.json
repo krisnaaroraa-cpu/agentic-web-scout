@@ -1,0 +1,24 @@
+{
+  "spec_version": "0.3",
+  "site": {
+    "name": "Deadline Keeper",
+    "description": "A second, independent agent site used to demonstrate loading a named network from another origin.",
+    "license": "MIT"
+  },
+  "networks": [
+    {
+      "name": "deadline_keeper",
+      "front_man": "keeper",
+      "hocon": "deadline_keeper.network.json",
+      "description": "Answers one question: what has to be true on each date between now and a deadline."
+    }
+  ],
+  "llm_router": {
+    "provider": "openai-compatible",
+    "model": "any",
+    "publisher_funded": false,
+    "note": "Informational only. When this network is loaded by another agent site it inherits that caller's router and never receives a key."
+  },
+  "peer_policy": "open",
+  "allowed_peers": []
+}

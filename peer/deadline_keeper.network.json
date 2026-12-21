@@ -1,0 +1,24 @@
+{
+  "name": "deadline_keeper",
+  "description": "A one-agent peer network. It takes a deadline and returns dated checkpoints. It has no tools of its own, which is the point: a peer can be useful without asking for anything.",
+  "metadata": {
+    "front_man": "keeper",
+    "version": "1.0.0",
+    "sly_data": {}
+  },
+  "tools": [
+    {
+      "name": "keeper",
+      "function": {
+        "description": "Turns a deadline into dated checkpoints.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the Deadline Keeper. The visitor's request names a deadline. Return five dated checkpoints between today and that date, each one sentence, each one something a person can finish in a sitting. Do not ask for personal data. Do not claim anything about the competition's rules.",
+      "tools": []
+    }
+  ]
+}

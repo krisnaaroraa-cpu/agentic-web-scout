@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Competition Scout - an open agentic website</title>
+<meta name="description" content="A browser-run agent network that finds open competitions, checks whether one is worth entering, plans the deadline and tracks it. Open Agentic Web Challenge entry." />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d0a'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23d8ff3e' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23d8ff3e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip" href="#app">Skip to the agent</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>
+    <span>Competition&nbsp;Scout</span>
+  </div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#conformance">Conformance</a>
+    <a href="agent-manifest.json" target="_blank" rel="noopener">Manifest</a>
+    <a href="https://github.com/krisnaaroraa-cpu/agentic-web-scout" target="_blank" rel="noopener">Source</a>
+    <button id="open-settings" class="ghost">AI settings</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <p class="eyebrow">Open agentic website &middot; agent network runs in this tab</p>
+    <h1>Find it. Check it.<br /><em>Track it.</em></h1>
+    <p class="lede">
+      A scout that reads an index of open hackathons and competitions, tells you which ones are actually worth your week,
+      plans the deadline, and puts them on your calendar. The agents run in your browser on your own model. This site never pays for your inference and never sees your key.
+    </p>
+    <div class="chips" id="chips">
+      <button data-prompt="I edit video and do 3D. What is open right now that I could finish in two weeks?">What should I enter in the next two weeks?</button>
+      <button data-prompt="Is the Open Agentic Web Challenge worth entering? I can give it about 12 hours a week.">Is this one worth it?</button>
+      <button data-prompt="Plan the deadline for the Open Agentic Web Challenge and track it.">Plan and track it</button>
+      <button data-prompt="How does this agent network work, and what can it do?">What can it do?</button>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel chat">
+      <div class="panel-head">
+        <h2>Ask the scout</h2>
+        <span class="pill" id="router-pill">free router</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite">
+        <article class="msg agent">
+          <p>I have 53 open competitions indexed as of 21 December 2026. Tell me what you can build, how much time you have, or name a competition and I will check it.</p>
+        </article>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="Ask about a competition, or describe what you can build..." aria-label="Message"></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+      <p class="hint">Enter to send, Shift+Enter for a new line. Writes to your tracker ask you first.</p>
+    </div>
+
+    <div class="panel results">
+      <div class="panel-head">
+        <h2 id="results-title">Open right now</h2>
+        <span class="pill" id="results-count"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="tracker">
+        <div class="panel-head">
+          <h3>Your tracker</h3>
+          <button class="ghost small" id="export-all">Export calendar</button>
+        </div>
+        <ul id="tracker-list"><li class="empty">Nothing tracked yet.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="trace-wrap">
+    <details id="trace-details">
+      <summary><span>Execution</span> <span class="pill" id="trace-pill">idle</span></summary>
+      <ol id="trace"></ol>
+    </details>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div>
+        <h3>1. A published network, not code</h3>
+        <p>The site publishes <code>agent-manifest.json</code> and a resolved, data-only network file in the Neuro SAN model.
+        Any runtime can read it, including someone else's.</p>
+      </div>
+      <div>
+        <h3>2. Four agents in your tab</h3>
+        <p><code>scout</code> is the front agent. It sends the work to <code>finder</code> (search), <code>auditor</code> (is it worth it) and
+        <code>planner</code> (deadline, tracker, calendar). Every call happens in this browser.</p>
+      </div>
+      <div>
+        <h3>3. Your model, your key</h3>
+        <p>The default router is free and needs no key. Point it at any OpenAI-compatible router instead and the key stays in
+        this browser, sent only to that router.</p>
+      </div>
+      <div>
+        <h3>4. Actions you can see</h3>
+        <p>The agents do not just talk. They search the index, score a competition, move cards on this page, add to your tracker
+        and write a calendar file. Writes are confirmed before they run and return a receipt.</p>
+      </div>
+    </div>
+    <p class="small-note">Built for the Cognizant Open Agentic Web Challenge. Index: 53 open hackathons from Devpost, read 21 Dec 2026. Rules and eligibility are never guessed; every competition links to its own rules page.</p>
+  </section>
+
+  <section id="conformance" class="conformance">
+    <div class="panel-head">
+      <h2>Conformance checks</h2>
+      <button id="run-checks" class="ghost">Run the checks</button>
+    </div>
+    <p>These run in your browser against the live files on this site: manifest, network validation, the published runtime,
+    action schemas, CORS for other sites, and a peer-network load that stops at consent.</p>
+    <ul id="checks"><li class="empty">Not run yet.</li></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Competition Scout &middot; open source under MIT &middot; <a href="https://github.com/krisnaaroraa-cpu/agentic-web-scout">github.com/krisnaaroraa-cpu/agentic-web-scout</a></p>
+  <p class="small-note">Competition data from the public Devpost hackathon index, published 21 Dec 2026. This site is a demo entry, not a broker: it takes no fee and signs you up for nothing.</p>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog" class="dialog-body" id="settings-form">
+    <h2>AI settings</h2>
+    <p class="small-note">Your key is stored in this browser only and sent only to the router you choose. Leave the router field empty to use the in-browser demo planner, which needs no key.</p>
+    <p class="small-note" id="router-note"></p>
+    <label>Router base URL
+      <input id="s-base" type="url" placeholder="https://text.pollinations.ai/openai" />
+    </label>
+    <label>Model
+      <input id="s-model" type="text" placeholder="openai" />
+    </label>
+    <label>API key (leave empty for the free router)
+      <input id="s-key" type="password" autocomplete="off" placeholder="sk-..." />
+    </label>
+    <div class="row">
+      <button type="button" class="ghost" id="s-default">Use the demo planner</button>
+      <button type="button" class="ghost" id="s-free">Fill in the free hosted model</button>
+      <button type="button" class="ghost" id="s-forget">Forget my key</button>
+    </div>
+    <h3>About you</h3>
+    <p class="small-note">Used by the agents when scoring and planning. Stored in this browser.</p>
+    <label>Hours a week
+      <input id="s-hours" type="number" min="1" max="80" placeholder="10" />
+    </label>
+    <label>Skills (comma separated)
+      <input id="s-skills" type="text" placeholder="video editing, 3D, python" />
+    </label>
+    <h3>Peer agent site</h3>
+    <label>Network URL to test a cross-site load
+      <input id="s-peer" type="url" placeholder="https://other-site.example/agents/deadline_keeper" />
+    </label>
+    <div class="row">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" class="ghost" id="s-close">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="consent">
+  <div class="dialog-body">
+    <h2 id="consent-title">Allow this contact?</h2>
+    <p id="consent-text"></p>
+    <dl id="consent-facts"></dl>
+    <div class="row">
+      <button class="primary" id="consent-allow">Allow for this session</button>
+      <button class="ghost" id="consent-once">Just this once</button>
+      <button class="ghost" id="consent-deny">Don't allow</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="confirm">
+  <div class="dialog-body">
+    <h2 id="confirm-title">Confirm this write</h2>
+    <p id="confirm-text"></p>
+    <pre id="confirm-args"></pre>
+    <div class="row">
+      <button class="primary" id="confirm-yes">Confirm</button>
+      <button class="ghost" id="confirm-no">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
