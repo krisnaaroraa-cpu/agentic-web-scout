@@ -413,6 +413,10 @@ export class AgentRuntime {
       }
       if (actions.some((a) => a.effect === 'write')) {
         lines.push('Writes are confirmed by the visitor in the interface before they run. Never claim a write happened until its receipt comes back.');
+        const track = actions.find((a) => a.effect === 'write' && /track/i.test(a.name) && !/untrack/i.test(a.name));
+        if (track) {
+          lines.push(`When the visitor asks to track or save a competition, call ${track.name} with its index id before you reply. "Plan and track" is two steps in one turn: plan it, then call ${track.name}.`);
+        }
       }
     }
     const profile = ctx.profile || {};
