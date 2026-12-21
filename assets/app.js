@@ -267,6 +267,13 @@ async function ask(prompt) {
     });
     body.classList.remove('typing');
     body.innerHTML = format(result.text || '(no answer)');
+    // A long answer must be readable without hunting for it: bring the whole
+    // message into view once it has finished.
+    requestAnimationFrame(() => {
+      body.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      const box = $('#messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    });
     state.history.push({ role: 'user', text: prompt }, { role: 'agent', text: result.text });
     if (state.history.length > 20) state.history = state.history.slice(-20);
   } catch (error) {
