@@ -105,10 +105,17 @@ export function createActions({ index, ui, store }) {
         // Exact tags weigh more than a synonym, so "video" does not rank a
         // drawing challenge above a video one.
         const weights = new Map();
+        const bump = (tag, weight) => weights.set(tag, Math.max(weights.get(tag) || 0, weight));
         for (const theme of wanted) {
-          for (const tag of THEME_SYNONYMS[theme] || []) {
-            const weight = tag === theme ? 3 : 1;
-            weights.set(tag, Math.max(weights.get(tag) || 0, weight));
+          if (THEME_SYNONYMS[theme]) {
+            for (const tag of THEME_SYNONYMS[theme]) bump(tag, tag === theme ? 3 : 1);
+            continue;
+          }
+          // "video editing", "3D animation", "machine learning": map the words
+          // we know and keep the raw phrase as a weak term.
+          bump(theme, 2);
+          for (const word of theme.split(/\s+/)) {
+            for (const tag of THEME_SYNONYMS[word] || []) bump(tag, tag === word ? 3 : 1);
           }
         }
 
