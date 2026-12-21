@@ -154,13 +154,19 @@ export function createActions({ index, ui, store }) {
 
         const out = { ok: true, count: picked.length, index_size: index.competitions.length, results: picked };
         if (!picked.length) {
+          // Never answer a search with an empty list when open deadlines exist.
+          // The fallback is labelled, so the agent can say what it did.
           const nearest = [...hardFiltered]
             .filter((c) => (daysLeft(c.deadline) ?? -1) >= 0)
             .sort((a, b) => (a.deadline || '').localeCompare(b.deadline || ''))
-            .slice(0, 3)
-            .map(compact);
-          out.note = 'Nothing matched that theme or wording. Nearest open deadlines are in "nearest" - say plainly that nothing matched exactly.';
-          out.nearest = nearest;
+            .slice(0, 5)
+            .map((c) => ({ ...compact(c), why: ['nearest open deadline'] }));
+          if (nearest.length) {
+            out.results = nearest;
+            out.count = nearest.length;
+            out.note = 'Nothing matched that theme or wording exactly. These are the nearest open deadlines instead; say plainly that they are a fallback, not a match.';
+            ui.showResults(nearest.map((r) => r.id));
+          }
         }
         return out;
       },
