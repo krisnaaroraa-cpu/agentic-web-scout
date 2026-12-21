@@ -277,9 +277,11 @@ async function ask(prompt) {
     // A long answer must be readable without hunting for it: bring the whole
     // message into view once it has finished.
     requestAnimationFrame(() => {
-      body.scrollIntoView({ block: 'end', behavior: 'smooth' });
       const box = $('#messages');
       if (box) box.scrollTop = box.scrollHeight;
+      const line = body.getBoundingClientRect();
+      const frame = (box || document.body).getBoundingClientRect();
+      if (line.bottom > frame.bottom) body.scrollIntoView({ block: 'end', behavior: 'smooth' });
     });
     state.history.push({ role: 'user', text: prompt }, { role: 'agent', text: result.text });
     if (state.history.length > 20) state.history = state.history.slice(-20);
