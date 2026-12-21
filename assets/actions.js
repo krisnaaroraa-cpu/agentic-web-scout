@@ -244,7 +244,7 @@ export function createActions({ index, ui, store }) {
             reasons.push({ label: 'Skills match', delta: Math.min(15, hit.length * 8), detail: `Matches your ${hit.join(', ')}.` });
           } else {
             score -= 5;
-            reasons.push({ label: 'No skill match in the tags', delta: -5, detail: `Its tags (${(c.themes || []).join(', ') || 'none'}) do not mention ${skills.join(', ')}.` });
+            reasons.push({ label: 'No skill match in the tags', delta: -5, detail: `The index tags this ${(c.themes || []).join(', ') || 'none'}, and its tag list has no ${skills.join(' or ')} terms. That is a gap in the tags, not a judgement about the work.` });
           }
         }
 
