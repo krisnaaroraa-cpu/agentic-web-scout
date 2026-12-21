@@ -129,6 +129,7 @@ export function createActions({ index, ui, store }) {
           return true;
         });
 
+        const widened = new Set();
         const scored = hardFiltered.map((c) => {
           let score = 0;
           const why = [];
@@ -140,6 +141,18 @@ export function createActions({ index, ui, store }) {
           for (const word of qWords) {
             if (name.includes(word)) { score += 2; why.push(`"${word}" in the name`); }
             else if (tags.some((t) => t.includes(word))) { score += 1; why.push(`"${word}" in the tags`); }
+            else {
+              // The index has no tag for this word. Widen to the tags that mean
+              // it, weakly, and record the widening so the answer can say so.
+              for (const tag of THEME_SYNONYMS[word] || []) {
+                if (tags.includes(tag)) {
+                  score += 1;
+                  why.push(`${tag} (widened from "${word}")`);
+                  widened.add(`${word} -> ${tag}`);
+                  break;
+                }
+              }
+            }
           }
           if (!wanted.length && !qWords.length) score = 1;
           return { c, score, why: [...new Set(why)] };
@@ -153,6 +166,10 @@ export function createActions({ index, ui, store }) {
         ui.showResults(picked.map((r) => r.id));
 
         const out = { ok: true, count: picked.length, index_size: index.competitions.length, results: picked };
+        if (widened.size) {
+          const pairs = [...widened].slice(0, 4);
+          out.note = `The index has no tag for ${pairs.map((p) => p.split(' -> ')[0]).join(' or ')}, so the search widened to ${pairs.map((p) => p.split(' -> ')[1]).join(', ')}. Say that plainly in one sentence before the results, so the visitor knows the tags were widened rather than matched.`;
+        }
         if (!picked.length) {
           // Never answer a search with an empty list when open deadlines exist.
           // The fallback is labelled, so the agent can say what it did.
