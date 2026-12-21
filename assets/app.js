@@ -1,11 +1,14 @@
 // Page controller: wires the published network to the runtime, the site actions
 // to this page, and the visitor's settings to their own browser storage.
 
-import { AgentRuntime, NetworkError } from './runtime.js';
-import { DEFAULT_ROUTER, RouterError } from './llm.js';
-import { LocalPlanner } from './planner.js';
-import { validate } from './schema.js';
-import { createActions } from './actions.js';
+// The version on this file's URL is passed to every module it loads, so a
+// browser cannot pair a fresh app.js with a stale runtime.js.
+const V = new URL(import.meta.url).search;
+const { AgentRuntime, NetworkError } = await import('./runtime.js' + V);
+const { DEFAULT_ROUTER, RouterError } = await import('./llm.js' + V);
+const { LocalPlanner } = await import('./planner.js' + V);
+const { validate } = await import('./schema.js' + V);
+const { createActions } = await import('./actions.js' + V);
 
 const SITE_BASE = new URL('./', location.href).href;
 const NETWORK_URL = new URL('networks/competition_scout', SITE_BASE).href;
