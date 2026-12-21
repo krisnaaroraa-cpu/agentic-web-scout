@@ -31,6 +31,22 @@ function joinUrl(baseUrl, path) {
   return trimmed + path;
 }
 
+const RETRY_CEILING_MS = 30000;
+
+/** The wait a rate-limited router asked for: header first, then its message. */
+function retryDelayMs(res, text) {
+  const header = res.headers.get('retry-after');
+  if (header) {
+    const secs = Number(header);
+    if (Number.isFinite(secs)) return Math.max(0, secs * 1000);
+    const when = Date.parse(header);
+    if (Number.isFinite(when)) return Math.max(0, when - Date.now());
+  }
+  const match = /retry(?:Delay)?\D{0,24}?(\d+(?:\.\d+)?)\s*(ms|s)\b/i.exec(text || '');
+  if (match) return Math.round(Number(match[1]) * (match[2].toLowerCase() === 'ms' ? 1 : 1000));
+  return null;
+}
+
 /** Send one chat completion. Streams when the router supports it. */
 export async function chatCompletion({ router, messages, tools, signal, onToken, timeoutMs = 90000 }) {
   const url = joinUrl(router.baseUrl, '/chat/completions');
@@ -57,12 +73,32 @@ export async function chatCompletion({ router, messages, tools, signal, onToken,
   signal?.addEventListener('abort', onAbort, { once: true });
 
   try {
-    const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal });
+    let res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal });
     if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      if (res.status === 402 || res.status === 429) {
+      let text = await res.text().catch(() => '');
+      if (res.status === 402 || res.status === 429 || res.status === 503) {
+        // The router tells us how long to wait. Wait exactly that long, once,
+        // and if the retry is refused too, fail visibly. A rate-limited call
+        // must never turn into an answer, because a made-up number looks
+        // exactly like a real one on screen.
+        const waitMs = retryDelayMs(res, text);
+        if (waitMs != null && waitMs <= RETRY_CEILING_MS) {
+          await new Promise((resolve) => setTimeout(resolve, waitMs));
+          res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal });
+          if (res.ok) {
+            if (body.stream && res.headers.get('content-type')?.includes('text/event-stream')) {
+              return await readStream(res, onToken);
+            }
+            const retried = await res.json();
+            return normalizeMessage(retried.choices?.[0]?.message || {});
+          }
+          text = await res.text().catch(() => '');
+        }
+        const seconds = waitMs != null ? Math.ceil(waitMs / 1000) : null;
         throw new RouterError(
-          'This router is rate limiting requests. The free hosted model allows about one reply every 45 seconds and a run needs a few. Wait a moment, use the demo planner, or add your own key in AI settings.',
+          router.apiKey
+            ? `This router is rate limiting requests${seconds ? ` and asked for ${seconds} seconds` : ''}. Nothing was answered, so nothing on the page changed. Wait and ask again, or switch router in AI settings.`
+            : 'This router is rate limiting requests. The free hosted model allows about one reply every 45 seconds and a run needs a few. Wait a moment, use the demo planner, or add your own key in AI settings.',
           text.slice(0, 300),
         );
       }
