@@ -33,3 +33,9 @@ Against the *Minimum Viable Specification for a Worldwide Agentic Web*, MVP Prof
 ## Peer demo
 
 `peer/` is a second agent site with one network (`deadline_keeper`) and no capabilities of its own. Paste its network URL into AI settings to see the consent prompt, the cross-origin manifest fetch and the peer running on your router. When it is served from the same origin as the main site, CORS is not exercised; serve it from another host (or a CDN mirror of this repo) to exercise that path too.
+
+## Invariant: no number on this page comes from model prose
+
+Every figure a visitor sees - fit score, verdict, days left, prize, registration count, plan milestones - is computed in an action handler from the published index fields (`data/competitions.json`) or from the visitor's own profile. A model sentence never becomes a number on a card.
+
+Why it is written down: a rate-limited or truncated model reply is indistinguishable from a confident one, and a made-up score or deadline looks exactly like a real one on screen. If a change ever parses a figure out of model output, that change breaks this product whatever else it improves. When a tool call fails, the answer must say the assessment could not be made - never estimate it.
