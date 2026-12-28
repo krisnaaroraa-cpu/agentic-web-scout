@@ -57,6 +57,20 @@ export class AgentRuntime {
     this.actions.set(action.name, action);
   }
 
+  // A tool reference may name a site action with any of the prefixes the
+  // published spec accepts, or with the bare action name. Resolve all of them
+  // to one action, so the network file and the conformance check agree.
+  actionNameFor(ref) {
+    if (typeof ref !== 'string') return null;
+    for (const prefix of ['site:', 'site_action:', 'action:']) {
+      if (ref.startsWith(prefix)) {
+        const name = ref.slice(prefix.length);
+        return this.actions.has(name) ? name : null;
+      }
+    }
+    return this.actions.has(ref) ? ref : null;
+  }
+
   actionCatalog() {
     return [...this.actions.values()].map(({ name, purpose, effect, input_schema }) => ({ name, purpose, effect, input_schema }));
   }
@@ -172,11 +186,9 @@ export class AgentRuntime {
         if (typeof ref === 'string') {
           if (agents.has(ref)) continue;
           if (isHttp(ref)) continue;
-          if (ref.startsWith('site:')) {
-            const actionName = ref.slice(5);
-            if (!this.actions.has(actionName)) {
-              warnings.push(`Agent "${name}" references site action "${actionName}", which this site does not register. It will be reported as unavailable.`);
-            }
+          if (this.actionNameFor(ref)) continue;
+          if (/^(site:|site_action:|action:)/.test(ref)) {
+            warnings.push(`Agent "${name}" references site action "${ref}", which this site does not register. It will be reported as unavailable.`);
             continue;
           }
           push(`Agent "${name}" references "${ref}", which is not an agent in this network, a peer URL, or a site action.`);
@@ -234,8 +246,8 @@ export class AgentRuntime {
           schema: { type: 'object', properties: { request: { type: 'string', description: 'What to ask that site\'s agent network.' } }, required: ['request'] },
           description: `Ask the agent network published at ${ref} to do this part of the work. It runs in your browser on your router.`,
         });
-      } else if (typeof ref === 'string' && ref.startsWith('site:')) {
-        const action = this.actions.get(ref.slice(5));
+      } else if (typeof ref === 'string' && this.actionNameFor(ref)) {
+        const action = this.actions.get(this.actionNameFor(ref));
         if (!action) continue; // validated as a warning; fail closed at call time
         index.set(action.name, {
           kind: 'site',

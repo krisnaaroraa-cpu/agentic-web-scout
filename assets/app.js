@@ -375,7 +375,8 @@ const CHECKS = [
     for (const agent of state.network.tools) {
       for (const ref of agent.tools || []) {
         if (typeof ref === 'string' && state.network.tools.some((a) => a.name === ref)) agents += 1;
-        else if (typeof ref === 'string' && ref.startsWith('site:')) actions += 1;
+        else if (typeof ref === 'string' && /^(site:|site_action:|action:)/.test(ref)) actions += 1;
+        else if (typeof ref === 'string' && runtime.actions.has(ref)) actions += 1;
         else if (typeof ref === 'string' && /^https?:/.test(ref)) peers += 1;
       }
     }
