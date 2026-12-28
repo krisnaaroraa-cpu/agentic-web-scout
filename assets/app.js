@@ -330,9 +330,13 @@ function saveSettings(event) {
   // A key with no endpoint named means the published free router, not the local
   // planner: someone who pasted a key is asking to be planned by a model, and a
   // saved key that silently does nothing is the worst of both.
+  // A key with no endpoint named means the published free router, with that
+  // router's own model: the planner's model id means nothing to a real endpoint,
+  // and sending it is a 404 for every visitor.
+  const freeModel = !model || model === 'local-policy-1' ? DEFAULT_ROUTER.model : model;
   state.router = base
     ? resolveRouter({ baseUrl: base, model, apiKey: key })
-    : (key ? resolveRouter({ ...DEFAULT_ROUTER, model, apiKey: key }) : new LocalPlanner());
+    : (key ? resolveRouter({ ...DEFAULT_ROUTER, model: freeModel, apiKey: key }) : new LocalPlanner());
   writeJson(LS.router, state.router.kind === 'local' ? { kind: 'local' } : state.router);
   state.profile = {
     hours_per_week: $('#s-hours').value ? Number($('#s-hours').value) : '',
