@@ -448,6 +448,20 @@ async function boot() {
   state.network = await networkRes.json();
   state.byId = new Map(state.index.competitions.map((c) => [c.id, c]));
 
+  // The greeting states the index it is actually reading, so a visitor is never
+  // told a count or a date the page cannot back up.
+  {
+    const meta = state.index.meta || {};
+    const count = (state.index.competitions || []).length;
+    const asOf = meta.generated_at
+      ? new Date(meta.generated_at + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      : null;
+    const greeting = document.getElementById('greeting');
+    if (greeting && count) {
+      greeting.textContent = `I have ${count} open competition${count === 1 ? '' : 's'} indexed${asOf ? ` as of ${asOf}` : ''}. Tell me what you can build, how much time you have, or name a competition and I will check it.`;
+    }
+  }
+
   buildRuntime();
 
   const open = state.index.competitions
