@@ -54,7 +54,11 @@ export async function chatCompletion({ router, messages, tools, signal, onToken,
     throw new RouterError('This router needs an API key. Open AI settings and add one, or switch back to the free router.');
   }
   const headers = { 'Content-Type': 'application/json' };
-  if (router.apiKey) headers.Authorization = `Bearer ${router.apiKey}`;
+  // The published free router is keyless: it rejects a key it never asked for, so
+  // a key is sent only to a router that needs one. A visitor's key never leaves
+  // for an endpoint they did not choose.
+  const keylessFreeRouter = router.baseUrl === DEFAULT_ROUTER.baseUrl && !router.requiresKey;
+  if (router.apiKey && !keylessFreeRouter) headers.Authorization = `Bearer ${router.apiKey}`;
 
   const body = {
     model: router.model || 'openai',
