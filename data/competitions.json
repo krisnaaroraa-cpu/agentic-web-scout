@@ -1,107 +1,11 @@
 {
  "meta": {
-  "generated_at": "2026-12-28",
+  "generated_at": "2027-01-02",
   "source": "Devpost public API (status=open, order_by=deadline)",
-  "count": 38,
+  "count": 32,
   "note": "Every record is an open Devpost hackathon whose submission deadline is on or after the generation date. Closed competitions are dropped. Nothing here is inferred: fields are the API fields, renamed."
  },
  "competitions": [
-  {
-   "id": "devpost-32387",
-   "name": "Agora Edtech Sprint (HCM)",
-   "host": "VisionTech",
-   "url": "https://agora-edtech-sprint-hcm.devpost.com/",
-   "rules_url": "https://agora-edtech-sprint-hcm.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "in-person",
-   "starts": "2026-12-22",
-   "deadline": "2026-12-28",
-   "dates_text": "Dec 22 - 28, 2026",
-   "prize_text": "$8,000",
-   "prize_amount": 8000,
-   "prize_currency": "USD",
-   "registrations": 258,
-   "themes": [
-    "Communication",
-    "DevOps",
-    "Web"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32060",
-   "name": "Silicon Valley Buildathon",
-   "host": "Silicon Hacks Team",
-   "url": "https://silicon-valley-buildathon.devpost.com/",
-   "rules_url": "https://silicon-valley-buildathon.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-11-08",
-   "deadline": "2026-12-28",
-   "dates_text": "Nov 08 - Dec 28, 2026",
-   "prize_text": "$500",
-   "prize_amount": 500,
-   "prize_currency": "USD",
-   "registrations": 855,
-   "themes": [
-    "Open Ended",
-    "Beginner Friendly",
-    "Low/No Code"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32282",
-   "name": "UrbanForge: Engineering Tomorrow's Cities",
-   "host": "GlobalInnovationLeague",
-   "url": "https://urbanforge.devpost.com/",
-   "rules_url": "https://urbanforge.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-01",
-   "deadline": "2026-12-28",
-   "dates_text": "Dec 01 - 28, 2026",
-   "prize_text": "$0",
-   "prize_amount": 0,
-   "prize_currency": "USD",
-   "registrations": 286,
-   "themes": [
-    "Beginner Friendly",
-    "Machine Learning/AI",
-    "Social Good"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32228",
-   "name": "ConstructEd 2026",
-   "host": "LeapOn",
-   "url": "https://constructed-2026.devpost.com/",
-   "rules_url": "https://constructed-2026.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-08",
-   "deadline": "2026-12-29",
-   "dates_text": "Dec 08 - 29, 2026",
-   "prize_text": "$500",
-   "prize_amount": 500,
-   "prize_currency": "USD",
-   "registrations": 977,
-   "themes": [
-    "Education",
-    "Machine Learning/AI",
-    "Open Ended"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
   {
    "id": "devpost-32134",
    "name": "Dev Winter of Creativity",
@@ -112,158 +16,16 @@
    "kind": "hackathon",
    "mode": "online",
    "starts": "2026-12-02",
-   "deadline": "2026-12-29",
-   "dates_text": "Dec 02 - 29, 2026",
+   "deadline": "2027-01-02",
+   "dates_text": "Dec 02, 2026 - Jan 02, 2027",
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 322,
+   "registrations": 391,
    "themes": [
     "Enterprise",
     "Low/No Code",
     "Productivity"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-30359",
-   "name": "CrackleHacks",
-   "host": "Hyperlattice",
-   "url": "https://cracklehacks.devpost.com/",
-   "rules_url": "https://cracklehacks.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-20",
-   "deadline": "2026-12-30",
-   "dates_text": "Dec 20 - 30, 2026",
-   "prize_text": "$335",
-   "prize_amount": 335,
-   "prize_currency": "USD",
-   "registrations": 198,
-   "themes": [
-    "Education",
-    "Gaming",
-    "Web"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32335",
-   "name": "NeuroQuest - Exploring the Science of the Mind",
-   "host": "GlobalInnovationLeague",
-   "url": "https://neuro-quest.devpost.com/",
-   "rules_url": "https://neuro-quest.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-05",
-   "deadline": "2026-12-30",
-   "dates_text": "Dec 05 - 30, 2026",
-   "prize_text": "$0",
-   "prize_amount": 0,
-   "prize_currency": "USD",
-   "registrations": 253,
-   "themes": [
-    "Beginner Friendly",
-    "Health",
-    "Machine Learning/AI"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32231",
-   "name": "Zyrelyx Global AI Hackathon",
-   "host": "Zyrelyx",
-   "url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
-   "rules_url": "https://zyrelyx-global-ai-hackathon.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-01",
-   "deadline": "2026-12-31",
-   "dates_text": "Dec 01 - 31, 2026",
-   "prize_text": "$15,000",
-   "prize_amount": 15000,
-   "prize_currency": "USD",
-   "registrations": 1630,
-   "themes": [
-    "Machine Learning/AI",
-    "Open Ended",
-    "Web"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32350",
-   "name": "CSAI RESEARCH | WINTER 26",
-   "host": "Cal Poly San Luis Obispo",
-   "url": "https://csai-research-winter-26.devpost.com/",
-   "rules_url": "https://csai-research-winter-26.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-08",
-   "deadline": "2026-12-31",
-   "dates_text": "Dec 08 - 31, 2026",
-   "prize_text": "$1,000",
-   "prize_amount": 1000,
-   "prize_currency": "USD",
-   "registrations": 102,
-   "themes": [
-    "Machine Learning/AI"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32267",
-   "name": "Global Open source competition (Elite Coders Winter of Code)",
-   "host": "elite coders",
-   "url": "https://ecwoc.devpost.com/",
-   "rules_url": "https://ecwoc.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-11-29",
-   "deadline": "2026-12-31",
-   "dates_text": "Nov 29 - Dec 31, 2026",
-   "prize_text": "$0",
-   "prize_amount": 0,
-   "prize_currency": "USD",
-   "registrations": 194,
-   "themes": [
-    "Beginner Friendly",
-    "Low/No Code",
-    "Open Ended"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-31734",
-   "name": "305 CodeFest Edition December 2026 \u2014 305Hackathons.vercel.app",
-   "host": "COLORSTACKatFIU",
-   "url": "https://305codefestdec2026.devpost.com/",
-   "rules_url": "https://305codefestdec2026.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-01",
-   "deadline": "2026-12-31",
-   "dates_text": "Dec 01 - 31, 2026",
-   "prize_text": "$0",
-   "prize_amount": 0,
-   "prize_currency": "USD",
-   "registrations": 143,
-   "themes": [
-    "Beginner Friendly",
-    "Cybersecurity",
-    "Education"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -283,11 +45,59 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 589,
+   "registrations": 645,
    "themes": [
     "Music/Art",
     "Beginner Friendly",
     "Open Ended"
+   ],
+   "invite_only": false,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-32495",
+   "name": "BeyondTomorrow Summit",
+   "host": "beyond Tomorrow Summit",
+   "url": "https://beyondtomorrow-summit.devpost.com/",
+   "rules_url": "https://beyondtomorrow-summit.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "in-person",
+   "starts": "2026-12-29",
+   "deadline": "2027-01-03",
+   "dates_text": "Dec 29, 2026 - Jan 03, 2027",
+   "prize_text": "$1,750",
+   "prize_amount": 1750,
+   "prize_currency": "USD",
+   "registrations": 234,
+   "themes": [
+    "Enterprise",
+    "Fintech",
+    "Health"
+   ],
+   "invite_only": false,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-30359",
+   "name": "CrackleHacks",
+   "host": "Hyperlattice",
+   "url": "https://cracklehacks.devpost.com/",
+   "rules_url": "https://cracklehacks.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "online",
+   "starts": "2026-12-20",
+   "deadline": "2027-01-03",
+   "dates_text": "Dec 20, 2026 - Jan 03, 2027",
+   "prize_text": "$335",
+   "prize_amount": 335,
+   "prize_currency": "USD",
+   "registrations": 274,
+   "themes": [
+    "Education",
+    "Gaming",
+    "Web"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -307,35 +117,11 @@
    "prize_text": "$1,900",
    "prize_amount": 1900,
    "prize_currency": "USD",
-   "registrations": 184,
+   "registrations": 312,
    "themes": [
     "Beginner Friendly",
     "Health",
     "Social Good"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-32483",
-   "name": "UEC BuildFest",
-   "host": "not yet",
-   "url": "https://uec-buildfest.devpost.com/",
-   "rules_url": "https://uec-buildfest.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-27",
-   "deadline": "2027-01-03",
-   "dates_text": "Dec 27, 2026 - Jan 03, 2027",
-   "prize_text": "$0",
-   "prize_amount": 0,
-   "prize_currency": "INR",
-   "registrations": 6,
-   "themes": [
-    "Blockchain",
-    "Cybersecurity",
-    "Machine Learning/AI"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -355,7 +141,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 60,
+   "registrations": 150,
    "themes": [
     "Beginner Friendly",
     "Low/No Code",
@@ -379,7 +165,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 75,
+   "registrations": 123,
    "themes": [
     "Beginner Friendly",
     "Databases",
@@ -403,11 +189,35 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 221,
+   "registrations": 282,
    "themes": [
     "Education",
     "Health",
     "Beginner Friendly"
+   ],
+   "invite_only": false,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-32237",
+   "name": "New years goal hackothon",
+   "host": "shrimat koti",
+   "url": "https://thanksgiving-code.devpost.com/",
+   "rules_url": "https://thanksgiving-code.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "online",
+   "starts": "2027-01-01",
+   "deadline": "2027-01-07",
+   "dates_text": "Jan 01 - 07, 2027",
+   "prize_text": "$0",
+   "prize_amount": 0,
+   "prize_currency": "USD",
+   "registrations": 12,
+   "themes": [
+    "Education",
+    "Productivity",
+    "Social Good"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -427,7 +237,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 194,
+   "registrations": 274,
    "themes": [
     "Beginner Friendly",
     "Fintech",
@@ -451,7 +261,7 @@
    "prize_text": "$10,000",
    "prize_amount": 10000,
    "prize_currency": "USD",
-   "registrations": 10224,
+   "registrations": 11536,
    "themes": [
     "Machine Learning/AI",
     "Web",
@@ -475,7 +285,7 @@
    "prize_text": "$25,000",
    "prize_amount": 25000,
    "prize_currency": "USD",
-   "registrations": 6614,
+   "registrations": 7416,
    "themes": [
     "Databases",
     "Gaming",
@@ -499,7 +309,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 193,
+   "registrations": 297,
    "themes": [
     "Fintech"
    ],
@@ -521,7 +331,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 232,
+   "registrations": 376,
    "themes": [
     "Beginner Friendly",
     "Machine Learning/AI",
@@ -545,7 +355,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 594,
+   "registrations": 617,
    "themes": [
     "DevOps",
     "Machine Learning/AI",
@@ -569,11 +379,35 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 1375,
+   "registrations": 1446,
    "themes": [
     "Education",
     "Machine Learning/AI",
     "Web"
+   ],
+   "invite_only": false,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-32031",
+   "name": "Steel City Codes Healthcare Hackathon",
+   "host": "Steel City Codes",
+   "url": "https://scc-healthcare-hackathon.devpost.com/",
+   "rules_url": "https://scc-healthcare-hackathon.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "online",
+   "starts": "2027-01-01",
+   "deadline": "2027-01-15",
+   "dates_text": "Jan 01 - 15, 2027",
+   "prize_text": "$680",
+   "prize_amount": 680,
+   "prize_currency": "USD",
+   "registrations": 43,
+   "themes": [
+    "Beginner Friendly",
+    "Health",
+    "Machine Learning/AI"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -593,7 +427,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 1257,
+   "registrations": 1474,
    "themes": [
     "Open Ended"
    ],
@@ -615,7 +449,7 @@
    "prize_text": "$1,700",
    "prize_amount": 1700,
    "prize_currency": "USD",
-   "registrations": 4828,
+   "registrations": 5314,
    "themes": [
     "Beginner Friendly",
     "Open Ended",
@@ -639,13 +473,37 @@
    "prize_text": "$40,000",
    "prize_amount": 40000,
    "prize_currency": "USD",
-   "registrations": 245,
+   "registrations": 261,
    "themes": [
     "Machine Learning/AI",
     "Enterprise",
     "Productivity"
    ],
    "invite_only": true,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-32483",
+   "name": "UEC BuildFest",
+   "host": "not yet",
+   "url": "https://uec-buildfest.devpost.com/",
+   "rules_url": "https://uec-buildfest.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "online",
+   "starts": "2026-12-27",
+   "deadline": "2027-01-20",
+   "dates_text": "Dec 27, 2026 - Jan 20, 2027",
+   "prize_text": "$0",
+   "prize_amount": 0,
+   "prize_currency": "USD",
+   "registrations": 30,
+   "themes": [
+    "Blockchain",
+    "Cybersecurity",
+    "Machine Learning/AI"
+   ],
+   "invite_only": false,
    "rules_parsed": false
   },
   {
@@ -663,35 +521,11 @@
    "prize_text": "$5,000",
    "prize_amount": 5000,
    "prize_currency": "USD",
-   "registrations": 906,
+   "registrations": 1029,
    "themes": [
     "AR/VR",
     "Beginner Friendly",
     "Machine Learning/AI"
-   ],
-   "invite_only": false,
-   "rules_parsed": false
-  },
-  {
-   "id": "devpost-31893",
-   "name": "Twilio Voice AI Hackathon",
-   "host": "Twilio",
-   "url": "https://twilio.devpost.com/",
-   "rules_url": "https://twilio.devpost.com/rules",
-   "source": "Devpost",
-   "kind": "hackathon",
-   "mode": "online",
-   "starts": "2026-12-01",
-   "deadline": "2027-01-25",
-   "dates_text": "Dec 01, 2026 - Jan 25, 2027",
-   "prize_text": "$30,000",
-   "prize_amount": 30000,
-   "prize_currency": "USD",
-   "registrations": 9156,
-   "themes": [
-    "Machine Learning/AI",
-    "Communication",
-    "Voice skills"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -711,11 +545,35 @@
    "prize_text": "$2,500",
    "prize_amount": 2500,
    "prize_currency": "USD",
-   "registrations": 621,
+   "registrations": 814,
    "themes": [
     "AR/VR",
     "Machine Learning/AI",
     "Design"
+   ],
+   "invite_only": false,
+   "rules_parsed": false
+  },
+  {
+   "id": "devpost-31893",
+   "name": "Twilio Voice AI Hackathon",
+   "host": "Twilio",
+   "url": "https://twilio.devpost.com/",
+   "rules_url": "https://twilio.devpost.com/rules",
+   "source": "Devpost",
+   "kind": "hackathon",
+   "mode": "online",
+   "starts": "2026-12-01",
+   "deadline": "2027-01-25",
+   "dates_text": "Dec 01, 2026 - Jan 25, 2027",
+   "prize_text": "$30,000",
+   "prize_amount": 30000,
+   "prize_currency": "USD",
+   "registrations": 10391,
+   "themes": [
+    "Machine Learning/AI",
+    "Communication",
+    "Voice skills"
    ],
    "invite_only": false,
    "rules_parsed": false
@@ -735,7 +593,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 130,
+   "registrations": 152,
    "themes": [
     "Beginner Friendly",
     "Education",
@@ -746,7 +604,7 @@
   },
   {
    "id": "devpost-31924",
-   "name": "HACKRISE'26 ",
+   "name": "HACKRISE'26",
    "host": "Mulearn MBCCET ",
    "url": "https://hackrise-26.devpost.com/",
    "rules_url": "https://hackrise-26.devpost.com/rules",
@@ -758,8 +616,8 @@
    "dates_text": "Nov 29, 2026 - Jan 31, 2027",
    "prize_text": "$1,000",
    "prize_amount": 1000,
-   "prize_currency": "INR",
-   "registrations": 182,
+   "prize_currency": "USD",
+   "registrations": 217,
    "themes": [
     "DevOps",
     "Machine Learning/AI",
@@ -783,7 +641,7 @@
    "prize_text": "$66,000",
    "prize_amount": 66000,
    "prize_currency": "USD",
-   "registrations": 2271,
+   "registrations": 2505,
    "themes": [
     "AR/VR",
     "Machine Learning/AI",
@@ -807,7 +665,7 @@
    "prize_text": "$3,000",
    "prize_amount": 3000,
    "prize_currency": "USD",
-   "registrations": 583,
+   "registrations": 805,
    "themes": [
     "Quantum",
     "Beginner Friendly",
@@ -831,7 +689,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 126,
+   "registrations": 151,
    "themes": [
     "Machine Learning/AI",
     "Open Ended",
@@ -855,7 +713,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 703,
+   "registrations": 789,
    "themes": [
     "Databases",
     "Web",
@@ -879,7 +737,7 @@
    "prize_text": "$50,000",
    "prize_amount": 50000,
    "prize_currency": "USD",
-   "registrations": 2914,
+   "registrations": 3726,
    "themes": [
     "Machine Learning/AI",
     "Beginner Friendly",
@@ -903,7 +761,7 @@
    "prize_text": "$0",
    "prize_amount": 0,
    "prize_currency": "USD",
-   "registrations": 77,
+   "registrations": 95,
    "themes": [
     "Beginner Friendly",
     "Health",
